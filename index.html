@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <!-- Viewport essencial para o design responsivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Impacto do Streaming na Publicidade Musical</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-green-50 to-teal-100 text-gray-800 p-4 sm:p-6 lg:p-8">
+
+    <div class="max-w-7xl mx-auto">
+        <!-- Cabeçalho --><header class="mb-8 text-center">
+            <!-- O tamanho da fonte se adapta bem em diferentes telas -->
+            <h1 class="text-3xl md:text-4xl font-extrabold animate-fade-in" style="color: #1DB954;">O Impacto do Streaming na Publicidade Musical</h1>
+            <p class="text-md md:text-lg text-gray-600 mt-2 max-w-3xl mx-auto">Transformação nas Estratégias de Marketing na Indústria da Música</p>
+            <div class="mt-4 inline-block bg-white border border-green-200 text-sm font-semibold px-5 py-2 rounded-full shadow-md" style="color: #1DB954;">
+                Total de Respostas: <span class="font-bold">230</span>
+            </div>
+        </header>
+
+        <!-- Container da Questão 1 --><main class="bg-white/90 backdrop-blur-md rounded-3xl shadow-xl p-6 sm:p-8 border border-green-200 transform hover:scale-[1.005] transition-transform duration-300">
+            <!-- Layout responsivo: empilha no celular (flex-col) e fica lado a lado no PC (md:flex-row) -->
+            <div class="flex flex-col md:flex-row md:space-x-8">
+                <!-- Seção do Gráfico --><div class="w-full md:w-1/2">
+                    <h2 class="text-2xl font-bold mb-1 text-gray-900">Perfil Demográfico: Faixa Etária</h2>
+                    <p class="text-md text-gray-500 mb-6">Distribuição dos participantes por idade.</p>
+                    <div class="relative w-full max-w-md mx-auto animate-scale-in">
+                        <canvas id="ageChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Seção de Detalhes --><div class="w-full md:w-1/2 mt-8 md:mt-0">
+                     <h3 class="text-xl font-semibold text-gray-900 mb-4">Análise Detalhada</h3>
+                     <div id="age-data-details" class="space-y-4">
+                        <!-- Os dados serão inseridos aqui via JavaScript --></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Container da Questão 2 --><main class="mt-8 bg-white/90 backdrop-blur-md rounded-3xl shadow-xl p-6 sm:p-8 border border-green-200 transform hover:scale-[1.005] transition-transform duration-300">
+             <!-- Layout responsivo: empilha no celular (flex-col) e fica lado a lado no PC (md:flex-row) -->
+            <div class="flex flex-col md:flex-row md:space-x-8">
+                <!-- Seção do Gráfico --><div class="w-full md:w-1/2">
+                    <h2 class="text-2xl font-bold mb-1 text-gray-900">Perfil Demográfico: Gênero</h2>
+                    <p class="text-md text-gray-500 mb-6">Distribuição dos participantes por gênero.</p>
+                    <div class="relative w-full max-w-md mx-auto animate-scale-in">
+                        <canvas id="genderChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Seção de Detalhes --><div class="w-full md:w-1/2 mt-8 md:mt-0">
+                     <h3 class="text-xl font-semibold text-gray-900 mb-4">Análise Detalhada</h3>
+                     <div id="gender-data-details" class="space-y-4">
+                        <!-- Os dados serão inseridos aqui via JavaScript --></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Container da Questão 3 --><main class="mt-8 bg-white/90 backdrop-blur-md rounded-3xl shadow-xl p-6 sm:p-8 border border-green-200 transform hover:scale-[1.005] transition-transform duration-300">
+             <!-- Layout responsivo: empilha no celular (flex-col) e fica lado a lado no PC (md:flex-row) -->
+            <div class="flex flex-col md:flex-row md:space-x-8">
+                <!-- Seção do Gráfico --><div class="w-full md:w-1/2">
+                    <h2 class="text-2xl font-bold mb-1 text-gray-900">Ecossistema de Streaming: Plataformas Utilizadas</h2>
+                    <p class="text-md text-gray-500 mb-6">Popularidade das plataformas (múltiplas respostas).</p>
+                    <div class="relative w-full min-h-[400px] animate-scale-in">
+                        <canvas id="platformChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Seção de Detalhes --><div class="w-full md:w-1/2 mt-8 md:mt-0">
+                     <h3 class="text-xl font-semibold text-gray-900 mb-4">Análise Detalhada</h3>
+                     <div id="platform-data-details" class="space-y-4">
+                        <!-- Os dados serão inseridos aqui via JavaScript --></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Container da Questão 4 --><main class="mt-8 bg-white/90 backdrop-blur-md rounded-3xl shadow-xl p-6 sm:p-8 border border-green-200 transform hover:scale-[1.005] transition-transform duration-300">
+            <!-- Layout responsivo: empilha no celular (flex-col) e fica lado a lado no PC (md:flex-row) -->
+            <div class="flex flex-col md:flex-row md:space-x-8">
+                <!-- Seção do Gráfico --><div class="w-full md:w-1/2">
+                    <h2 class="text-2xl font-bold mb-1 text-gray-900">Modelo de Consumo: Assinaturas Premium</h2>
+                    <p class="text-md text-gray-500 mb-6">Distribuição entre assinantes e não assinantes.</p>
+                    <div class="relative w-full max-w-md mx-auto animate-scale-in">
+                        <canvas id="premiumChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Seção de Detalhes --><div class="w-full md:w-1/2 mt-8 md:mt-0">
+                     <h3 class="text-xl font-semibold text-gray-900 mb-4">Análise Detalhada</h3>
+                     <div id="premium-data-details" class="space-y-4">
+                        <!-- Os dados serão inseridos aqui via JavaScript --></div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Container da Questão 5 --><main class="mt-8 bg-white/90 backdrop-blur-md rounded-3xl shadow-xl p-6 sm:p-8 border border-green-200 transform hover:scale-[1.005] transition-transform duration-300">
+            <!-- Layout responsivo: empilha no celular (flex-col) e fica lado a lado no PC (md:flex-row) -->
+            <div class="flex flex-col md:flex-row md:space-x-8">
+                <!-- Seção do Gráfico --><div class="w-full md:w-1/2">
+                    <h2 class="text-2xl font-bold mb-1 text-gray-900">Hábitos de Consumo: Horas de Escuta Diárias</h2>
+                    <p class="text-md text-gray-500 mb-6">Distribuição do tempo de escuta diário.</p>
+                    <div class="relative w-full max-w-md mx-auto animate-scale-in">
+                        <canvas id="listeningHoursChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Seção de Detalhes --><div class="w-full md:w-1/2 mt-8 md:mt-0">
+                     <h3 class="text-xl font-semibold text-gray-900 mb-4">Análise Detalhada</h3>
+                     <div id="listeningHours-data-details" class="space-y-4">
+                        <!-- Os dados serão inseridos aqui via JavaScript --></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Container da Questão 6 --><main class="mt-8 bg-white/90 backdrop-blur-md rounded-3xl shadow-xl p-6 sm:p-8 border border-green-200 transform hover:scale-[1.005] transition-transform duration-300">
+             <!-- Layout responsivo: empilha no celular (flex-col) e fica lado a lado no PC (md:flex-row) -->
+            <div class="flex flex-col md:flex-row md:space-x-8">
+                <!-- Seção do Gráfico --><div class="w-full md:w-1/2">
+                    <h2 class="text-2xl font-bold mb-1 text-gray-900">A Descoberta na Era Pré-Streaming</h2>
+                    <p class="text-md text-gray-500 mb-6">Fontes principais para descobrir novas músicas.</p>
+                    <div class="relative w-full min-h-[400px] animate-scale-in">
+                        <canvas id="discoveryBeforeChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Seção de Detalhes --><div class="w-full md:w-1/2 mt-8 md:mt-0">
+                     <h3 class="text-xl font-semibold text-gray-900 mb-4">Análise Detalhada</h3>
+                     <div id="discoveryBefore-data-details" class="space-y-4">
+                        <!-- Os dados serão inseridos aqui via JavaScript --></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Container da Questão 7 --><main class="mt-8 bg-white/90 backdrop-blur-md rounded-3xl shadow-xl p-6 sm:p-8 border border-green-200 transform hover:scale-[1.005] transition-transform duration-300">
+            <!-- Layout responsivo: empilha no celular (flex-col) e fica lado a lado no PC (md:flex-row) -->
+            <div class="flex flex-col md:flex-row md:space-x-8">
+                <!-- Seção do Gráfico --><div class="w-full md:w-1/2">
+                    <h2 class="text-2xl font-bold mb-1 text-gray-900">A Descoberta na Era do Streaming</h2>
+                    <p class="text-md text-gray-500 mb-6">Fontes principais para descobrir novas músicas e artistas.</p>
+                    <div class="relative w-full min-h-[400px] animate-scale-in">
+                        <canvas id="discoveryNowChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Seção de Detalhes --><div class="w-full md:w-1/2 mt-8 md:mt-0">
+                     <h3 class="text-xl font-semibold text-gray-900 mb-4">Análise Detalhada</h3>
+                     <div id="discoveryNow-data-details" class="space-y-4">
+                        <!-- Os dados serão inseridos aqui via JavaScript --></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Container da Questão 8 --><main class="mt-8 bg-white/90 backdrop-blur-md rounded-3xl shadow-xl p-6 sm:p-8 border border-green-200 transform hover:scale-[1.005] transition-transform duration-300">
+             <!-- Layout responsivo: empilha no celular (flex-col) e fica lado a lado no PC (md:flex-row) -->
+            <div class="flex flex-col md:flex-row md:space-x-8">
+                <!-- Seção do Gráfico --><div class="w-full md:w-1/2">
+                    <h2 class="text-2xl font-bold mb-1 text-gray-900">Engajamento do Ouvinte: Busca Ativa</h2>
+                    <p class="text-md text-gray-500 mb-6">Frequência da busca ativa por novos artistas.</p>
+                    <div class="relative w-full max-w-md mx-auto animate-scale-in">
+                        <canvas id="activeSearchChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Seção de Detalhes --><div class="w-full md:w-1/2 mt-8 md:mt-0">
+                     <h3 class="text-xl font-semibold text-gray-900 mb-4">Análise Detalhada</h3>
+                     <div id="activeSearch-data-details" class="space-y-4">
+                        <!-- Os dados serão inseridos aqui via JavaScript --></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Container da Questão 9 --><main class="mt-8 bg-white/90 backdrop-blur-md rounded-3xl shadow-xl p-6 sm:p-8 border border-green-200 transform hover:scale-[1.005] transition-transform duration-300">
+            <!-- Layout responsivo: empilha no celular (flex-col) e fica lado a lado no PC (md:flex-row) -->
+            <div class="flex flex-col md:flex-row md:space-x-8">
+                <!-- Seção do Gráfico --><div class="w-full md:w-1/2">
+                    <h2 class="text-2xl font-bold mb-1 text-gray-900">Impacto do Marketing Digital</h2>
+                    <p class="text-md text-gray-500 mb-6">Estratégias de marketing digital mais influentes.</p>
+                    <div class="relative w-full min-h-[400px] animate-scale-in">
+                        <canvas id="marketingInfluenceChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Seção de Detalhes --><div class="w-full md:w-1/2 mt-8 md:mt-0">
+                     <h3 class="text-xl font-semibold text-gray-900 mb-4">Análise Detalhada</h3>
+                     <div id="marketingInfluence-data-details" class="space-y-4">
+                        <!-- Os dados serão inseridos aqui via JavaScript --></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Container da Questão 10 --><main class="mt-8 bg-white/90 backdrop-blur-md rounded-3xl shadow-xl p-6 sm:p-8 border border-green-200 transform hover:scale-[1.005] transition-transform duration-300">
+             <!-- Layout responsivo: empilha no celular (flex-col) e fica lado a lado no PC (md:flex-row) -->
+            <div class="flex flex-col md:flex-row md:space-x-8">
+                <!-- Seção do Gráfico --><div class="w-full md:w-1/2">
+                    <h2 class="text-2xl font-bold mb-1 text-gray-900">Redes Sociais: O Palco da Viralização</h2>
+                    <p class="text-md text-gray-500 mb-6">Percepção da principal plataforma para o sucesso de uma música.</p>
+                    <div class="relative w-full max-w-md mx-auto animate-scale-in">
+                        <canvas id="socialInfluenceChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Seção de Detalhes --><div class="w-full md:w-1/2 mt-8 md:mt-0">
+                     <h3 class="text-xl font-semibold text-gray-900 mb-4">Análise Detalhada</h3>
+                     <div id="socialInfluence-data-details" class="space-y-4">
+                        <!-- Os dados serão inseridos aqui via JavaScript --></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Container da Questão 11 --><main class="mt-8 bg-white/90 backdrop-blur-md rounded-3xl shadow-xl p-6 sm:p-8 border border-green-200 transform hover:scale-[1.005] transition-transform duration-300">
+             <!-- Layout responsivo: empilha no celular (flex-col) e fica lado a lado no PC (md:flex-row) -->
+            <div class="flex flex-col md:flex-row md:space-x-8">
+                <!-- Seção do Gráfico --><div class="w-full md:w-1/2">
+                    <h2 class="text-2xl font-bold mb-1 text-gray-900">Publicidade Paga: Influência na Descoberta</h2>
+                    <p class="text-md text-gray-500 mb-6">Frequência da descoberta de músicas através de publicidade.</p>
+                    <div class="relative w-full max-w-md mx-auto animate-scale-in">
+                        <canvas id="sponsoredDiscoveryChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Seção de Detalhes --><div class="w-full md:w-1/2 mt-8 md:mt-0">
+                     <h3 class="text-xl font-semibold text-gray-900 mb-4">Análise Detalhada</h3>
+                     <div id="sponsoredDiscovery-data-details" class="space-y-4">
+                        <!-- Os dados serão inseridos aqui via JavaScript --></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Container da Questão 12 --><main class="mt-8 bg-white/90 backdrop-blur-md rounded-3xl shadow-xl p-6 sm:p-8 border border-green-200 transform hover:scale-[1.005] transition-transform duration-300">
+            <!-- Layout responsivo: empilha no celular (flex-col) e fica lado a lado no PC (md:flex-row) -->
+            <div class="flex flex-col md:flex-row md:space-x-8">
+                <!-- Seção do Gráfico --><div class="w-full md:w-1/2">
+                    <h2 class="text-2xl font-bold mb-1 text-gray-900">O Fã na Era Digital: Formas de Apoio</h2>
+                    <p class="text-md text-gray-500 mb-6">Formas de interação e apoio na era digital.</p>
+                    <div class="relative w-full min-h-[400px] animate-scale-in">
+                        <canvas id="artistSupportChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Seção de Detalhes --><div class="w-full md:w-1/2 mt-8 md:mt-0">
+                     <h3 class="text-xl font-semibold text-gray-900 mb-4">Análise Detalhada</h3>
+                     <div id="artistSupport-data-details" class="space-y-4">
+                        <!-- Os dados serão inseridos aqui via JavaScript --></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Container da Questão 13 --><main class="mt-8 bg-white/90 backdrop-blur-md rounded-3xl shadow-xl p-6 sm:p-8 border border-green-200 transform hover:scale-[1.005] transition-transform duration-300">
+             <!-- Layout responsivo: empilha no celular (flex-col) e fica lado a lado no PC (md:flex-row) -->
+            <div class="flex flex-col md:flex-row md:space-x-8">
+                <!-- Seção do Gráfico --><div class="w-full md:w-1/2">
+                    <h2 class="text-2xl font-bold mb-1 text-gray-900">A Bolha dos Algoritmos: Percepção do Público</h2>
+                    <p class="text-md text-gray-500 mb-6">Percepção sobre o impacto dos algoritmos de recomendação.</p>
+                    <div class="relative w-full min-h-[300px] animate-scale-in">
+                        <canvas id="algorithmOpinionChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Seção de Detalhes --><div class="w-full md:w-1/2 mt-8 md:mt-0">
+                     <h3 class="text-xl font-semibold text-gray-900 mb-4">Análise Detalhada</h3>
+                     <div id="algorithmOpinion-data-details" class="space-y-4">
+                        <!-- Os dados serão inseridos aqui via JavaScript --></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Container da Questão 14 --><main class="mt-8 bg-white/90 backdrop-blur-md rounded-3xl shadow-xl p-6 sm:p-8 border border-green-200 transform hover:scale-[1.005] transition-transform duration-300">
+             <!-- Layout responsivo: empilha no celular (flex-col) e fica lado a lado no PC (md:flex-row) -->
+            <div class="flex flex-col md:flex-row md:space-x-8">
+                <!-- Seção do Gráfico --><div class="w-full md:w-1/2">
+                    <h2 class="text-2xl font-bold mb-1 text-gray-900">O Videoclipe: Da MTV ao YouTube</h2>
+                    <p class="text-md text-gray-500 mb-6">Percepção sobre a importância do videoclipe.</p>
+                    <div class="relative w-full max-w-md mx-auto animate-scale-in">
+                        <canvas id="videoClipImportanceChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Seção de Detalhes --><div class="w-full md:w-1/2 mt-8 md:mt-0">
+                     <h3 class="text-xl font-semibold text-gray-900 mb-4">Análise Detalhada</h3>
+                     <div id="videoClipImportance-data-details" class="space-y-4">
+                        <!-- Os dados serão inseridos aqui via JavaScript --></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Container da Questão 15 --><main class="mt-8 bg-white/90 backdrop-blur-md rounded-3xl shadow-xl p-6 sm:p-8 border border-green-200 transform hover:scale-[1.005] transition-transform duration-300">
+            <!-- Layout responsivo: empilha no celular (flex-col) e fica lado a lado no PC (md:flex-row) -->
+            <div class="flex flex-col md:flex-row md:space-x-8">
+                <!-- Seção do Gráfico --><div class="w-full md:w-1/2">
+                    <h2 class="text-2xl font-bold mb-1 text-gray-900">O Fenômeno das "Trends": Percepção do Público</h2>
+                    <p class="text-md text-gray-500 mb-6">Opinião sobre músicas viralizadas em redes sociais.</p>
+                    <div class="relative w-full max-w-md mx-auto animate-scale-in">
+                        <canvas id="trendsPerceptionChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Seção de Detalhes --><div class="w-full md:w-1/2 mt-8 md:mt-0">
+                     <h3 class="text-xl font-semibold text-gray-900 mb-4">Análise Detalhada</h3>
+                     <div id="trendsPerception-data-details" class="space-y-4">
+                        <!-- Os dados serão inseridos aqui via JavaScript --></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Container das Análises Cruzadas --><div class="mt-8 bg-white/90 backdrop-blur-md rounded-3xl shadow-2xl p-6 sm:p-8 border-2 border-green-400">
+            <div class="text-center mb-10">
+                 <h2 class="text-3xl font-bold mb-2 text-gray-900">Análises Cruzadas: Insights Aprofundados</h2>
+                 <p class="text-md text-gray-500">Conectando os pontos: como diferentes grupos se comportam.</p>
+            </div>
+            
+            <!-- Grid responsivo: 1 coluna no celular (grid-cols-1) e 2 colunas no PC (lg:grid-cols-2) -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-20">
+                <!-- Análise 1: Premium por Idade --><div class="w-full">
+                    <h3 class="text-2xl font-bold mb-1 text-gray-900">Assinatura Premium por Geração</h3>
+                    <p class="text-md text-gray-500 mb-6">A propensão a pagar por música varia significativamente com a idade.</p>
+                    <div class="relative w-full min-h-[400px] animate-scale-in">
+                        <canvas id="premiumByAgeChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Análise 2: TikTok por Idade --><div class="w-full">
+                    <h3 class="text-2xl font-bold mb-1 text-gray-900">A Influência do TikTok por Idade</h3>
+                    <p class="text-md text-gray-500 mb-6">Percentual de cada faixa etária que considera o TikTok a principal plataforma de viralização.</p>
+                    <div class="relative w-full min-h-[400px] animate-scale-in">
+                        <canvas id="tiktokByAgeChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Análise 3: Descoberta Atual por Idade --><div class="w-full">
+                    <h3 class="text-2xl font-bold mb-1 text-gray-900">Fonte de Descoberta Atual por Geração</h3>
+                    <p class="text-md text-gray-500 mb-6">Como as diferentes gerações descobrem novas músicas na era do streaming.</p>
+                    <div class="relative w-full min-h-[400px] animate-scale-in">
+                        <canvas id="discoveryByAgeChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Análise 4: Marketing por Gênero --><div class="w-full">
+                    <h3 class="text-2xl font-bold mb-1 text-gray-900">Eficácia do Marketing por Gênero</h3>
+                    <p class="text-md text-gray-500 mb-6">Quais estratégias de marketing digital mais influenciam homens e mulheres.</p>
+                    <div class="relative w-full min-h-[400px] animate-scale-in">
+                        <canvas id="marketingByGenderChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Análise 5: Descoberta Antiga por Geração --><div class="w-full">
+                    <h3 class="text-2xl font-bold mb-1 text-gray-900">Fonte de Descoberta Antiga por Geração</h3>
+                    <p class="text-md text-gray-500 mb-6">Como as gerações mais antigas descobriam músicas antes do streaming.</p>
+                    <div class="relative w-full min-h-[400px] animate-scale-in">
+                        <canvas id="discoveryBeforeByAgeChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Análise 6: Videoclipe por Geração --><div class="w-full">
+                    <h3 class="text-2xl font-bold mb-1 text-gray-900">A Relevância do Videoclipe por Geração</h3>
+                    <p class="text-md text-gray-500 mb-6">A percepção sobre a importância do videoclipe na era atual.</p>
+                    <div class="relative w-full min-h-[400px] animate-scale-in">
+                        <canvas id="videoClipByAgeChart"></canvas>
+                    </div>
+                </div>
+                <!-- Análise 7: Percepção dos Algoritmos por Geração --><div class="w-full">
+                    <h3 class="text-2xl font-bold mb-1 text-gray-900">Percepção dos Algoritmos por Geração</h3>
+                    <p class="text-md text-gray-500 mb-6">Como a confiança nos algoritmos de recomendação varia com a idade.</p>
+                    <div class="relative w-full min-h-[400px] animate-scale-in">
+                        <canvas id="algorithmByAgeChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Análise 8: Horas de Escuta vs. Assinatura --><div class="w-full">
+                    <h3 class="text-2xl font-bold mb-1 text-gray-900">Horas de Escuta vs. Assinatura Premium</h3>
+                    <p class="text-md text-gray-500 mb-6">Quem são os ouvintes mais assíduos: usuários premium ou gratuitos?</p>
+                    <div class="relative w-full min-h-[400px] animate-scale-in">
+                        <canvas id="hoursByPremiumChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Container das Respostas Qualitativas --><main class="mt-8 bg-white/90 backdrop-blur-md rounded-3xl shadow-xl p-6 sm:p-8 border border-green-200 transform hover:scale-[1.005] transition-transform duration-300">
+            <div class="text-center">
+                 <h2 class="text-3xl font-bold mb-2 text-gray-900">Principais Percepções Qualitativas</h2>
+                 <p class="text-md text-gray-500 mb-10">O que os participantes disseram sobre as mudanças na indústria da música.</p>
+            </div>
+            <!-- Grid responsivo: 1 coluna no celular (grid-cols-1) e 2 colunas no PC (md:grid-cols-2) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Quote Card --><div class="bg-blue-50 border-l-4 border-blue-500 p-5 rounded-r-lg shadow-md">
+                    <p class="text-gray-700 italic">"A música virou trilha sonora para vídeos de 15 segundos. A preocupação com a qualidade sonora, com a composição e com a mensagem do álbum se perdeu em favor do que 'viraliza' mais fácil."</p>
+                </div>
+
+                <!-- Quote Card --><div class="bg-purple-50 border-l-4 border-purple-500 p-5 rounded-r-lg shadow-md">
+                    <p class="text-gray-700 italic">"Na minha juventude, esperávamos semanas para ouvir um disco importado. Havia um valor imenso no acesso. Hoje, temos a história inteira da música gravada a um clique de distância. [...] Sinto falta do ritual, do álbum ouvido do início ao fim."</p>
+                </div>
+
+                <!-- Quote Card --><div class="bg-orange-50 border-l-4 border-orange-500 p-5 rounded-r-lg shadow-md">
+                    <p class="text-gray-700 italic">"Eu gostava de ter meus CDs, de ler o encarte. Hoje a música virou algo etéreo, um arquivo na nuvem."</p>
+                </div>
+
+                <!-- Quote Card --><div class="bg-yellow-50 border-l-4 border-yellow-500 p-5 rounded-r-lg shadow-md">
+                    <p class="text-gray-700 italic">"A maior mudança foi a passagem da posse para o acesso. Eu passava horas baixando MP3 e organizando minha biblioteca. Havia um esforço. Hoje, a música é um serviço, uma utility. Isso facilitou o acesso, mas banalizou a experiência."</p>
+                </div>
+
+                <!-- Quote Card --><div class="bg-red-50 border-l-4 border-red-500 p-5 rounded-r-lg shadow-md">
+                    <p class="text-gray-700 italic">"Lembro que na minha adolescência todos ouviam a mesma rádio, as mesmas músicas tocavam nas festas. Havia uma cultura musical mais compartilhada. Hoje, dentro do mesmo carro, meu marido está com um fone, meu filho com outro, e eu ouvindo a rádio."</p>
+                </div>
+
+                <!-- Quote Card --><div class="bg-indigo-50 border-l-4 border-indigo-500 p-5 rounded-r-lg shadow-md">
+                    <p class="text-gray-700 italic">"A velocidade. Uma música simplesmente explode do nada no TikTok e em uma semana todo mundo já conhece. Na outra semana, já tem outra no lugar."</p>
+                </div>
+                 
+                <!-- Quote Card --><div class="bg-green-50 border-l-4 border-green-500 p-5 rounded-r-lg shadow-md">
+                     <p class="text-gray-700 italic">"A maior diferença... é que agora muitos tem acesso a internet e tudo mais, e isso abriu mais oportunidade dos artistas pequenos crescerem rapido, e também terem musicas mais divuldagas rapidamente."</p>
+                 </div>
+
+                 <!-- Quote Card --><div class="bg-gray-50 border-l-4 border-gray-500 p-5 rounded-r-lg shadow-md">
+                    <p class="text-gray-700 italic">"A 'playlistização' da música. Ninguém mais fala de álbuns, só de playlists para cada momento"</p>
+                </div>
+
+                <!-- Quote Card --><div class="bg-teal-50 border-l-4 border-teal-500 p-5 rounded-r-lg shadow-md">
+                    <p class="text-gray-700 italic">"A forma como os próprios artistas se tornaram suas próprias mídias. Eles não precisam de um programa de TV, eles têm o canal do YouTube, o perfil no Instagram... eles ditam a própria narrativa."</p>
+                </div>
+
+                <!-- Quote Card --><div class="bg-cyan-50 border-l-4 border-cyan-500 p-5 rounded-r-lg shadow-md">
+                    <p class="text-gray-700 italic">"A principal mudança é que a música hoje é criada pensando em performance algorítmica. Intros mais curtas, refrões que chegam rápido, busca por um trecho 'viralizável'. A composição e a produção foram diretamente impactadas pela forma como a divulgação funciona nas redes sociais."</p>
+                </div>
+                
+                <!-- Quote Card Metal --><div class="bg-gray-800 text-white border-l-4 border-red-600 p-5 rounded-r-lg shadow-lg col-span-1 md:col-span-2">
+                    <p class="font-semibold mb-2 text-lg">A Perspectiva de um Headbanger:</p>
+                    <p class="italic">"Bandas independentes têm uma chance real de alcançar um público global sem depender de gravadora. [...] Mas o lado ruim é que muita coisa virou *produto rápido*. Tem banda fazendo música de 1 minuto e meio só pra entrar em trend. A lógica do TikTok, por exemplo, favorece trechos 'chamativos' ao invés de músicas completas com estrutura, riffs que se desenvolvem, solos longos — coisas que a gente valoriza no metal."</p>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Registrar o plugin de datalabels globalmente
+            Chart.register(ChartDataLabels);
+            
+            const totalRespondentsGlobal = 230;
+
+            // --- Paleta de Cores Padrão ---
+            const modernPalette = ['#54478C', '#2C699A', '#048BA8', '#0DB39E', '#99C24D', '#F18F01', '#C73E1D', '#FE5D26', '#A11692'];
+
+
+            // --- Dados da Pesquisa ---
+            const ageData = {
+                labels: ['Até 17 anos', '19 a 25 anos', '26 a 35 anos', '36 a 45 anos', '46 a 55 anos', 'Acima de 55 anos'],
+                generationLabels: [
+                    '(Geração Z/Alpha)',
+                    '(Geração Z)',
+                    '(Millennials)',
+                    '(Geração X/Millennials)',
+                    '(Geração X)',
+                    '(Baby Boomers+)'
+                ],
+                counts: [21, 97, 42, 22, 25, 23],
+                colors: modernPalette.slice(0, 6)
+            };
+            
+            const genderData = {
+                labels: ['Feminino', 'Masculino', 'Não-binário', 'Prefiro não Informar'],
+                counts: [125, 93, 8, 4],
+                colors: modernPalette.slice(0, 4)
+            };
+
+            const platformData = {
+                labels: ['Spotify', 'YouTube Music/Youtube', 'Amazon Music', 'Apple Music', 'Deezer', 'Não utilizo', 'Tidal', 'SoundCloud', 'Outros'],
+                counts: [173, 128, 19, 18, 13, 8, 6, 6, 6],
+                colors: ['#1DB954', '#FF0000', '#00A8E1', '#FA57C1', '#9b4de0', '#616161', '#000000', '#FF5500', '#8A2BE2'],
+                logoUrls: [
+                    'https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Spotify_icon.svg/1982px-Spotify_icon.svg.png',
+                    'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Youtube_Music_icon.svg/1024px-Youtube_Music_icon.svg.png',
+                    'https://m.media-amazon.com/images/I/51XuuBV5ZgL.png',
+                    'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Apple_Music_icon.svg/1024px-Apple_Music_icon.svg.png',
+                    'https://downloadr2.apkmirror.com/wp-content/uploads/2023/11/33/65547d638aac8_deezer.android.app.png',
+                    null, // Para 'Não utilizo'
+                    'https://tidal.com/img/tidal_square_logo.png',
+                    'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Antu_soundcloud.svg/2048px-Antu_soundcloud.svg.png',
+                    null  // Para 'Outros'
+                ]
+            };
+
+            const premiumData = {
+                labels: ['Sim, possuo assinatura paga', 'Não, utilizo a versão gratuita', 'Não utilizo serviços de streaming'],
+                counts: [147, 68, 15],
+                colors: modernPalette.slice(0, 3)
+            };
+
+            const listeningHoursData = {
+                labels: ['Entre 1 e 3 horas', 'Menos de 1 hora', 'Mais de 5 horas', 'Entre 3 e 5 horas', 'Abstiveram-se de responder'],
+                counts: [93, 50, 48, 36, 3],
+                colors: modernPalette.slice(0, 5)
+            };
+
+            const discoveryBeforeData = {
+                labels: ['Rádio (estações FM/AM)', 'Programas de TV', 'Indicação de amigos e família', 'Lojas de CDs, vinis e fitas', 'Downloads (ex: Napster)', 'Não se aplica/Não lembro', 'Revistas ou jornais', 'Outros'],
+                counts: [138, 118, 74, 68, 58, 19, 18, 7],
+                colors: modernPalette.slice(0, 8)
+            };
+
+            const discoveryNowData = {
+                labels: ['Redes Sociais (TikTok, Instagram, etc)', 'Recomendações algorítmicas', 'Indicação de amigos e família', 'Trilhas sonoras de filmes e séries', 'Playlists editoriais', 'Rádio (estações FM/AM ou online)', 'Sites, blogs e canais especializados', 'Outros'],
+                counts: [144, 104, 88, 82, 51, 43, 27, 10],
+                colors: modernPalette.slice(0, 8)
+            };
+
+            const activeSearchData = {
+                labels: ['Raramente', 'Semanalmente', 'Mensalmente', 'Nunca', 'Diariamente', 'Outra frequência'],
+                counts: [101, 46, 35, 25, 22, 1],
+                colors: modernPalette.slice(0, 6)
+            };
+
+            const marketingInfluenceData = {
+                labels: [
+                    'Músicas viralizadas (challenges/memes)', 
+                    'Publicidade em redes sociais', 
+                    'Conteúdo de influenciadores digitais', 
+                    'Anúncios em plataformas de streaming', 
+                    'Videoclipes bem-produzidos no YouTube', 
+                    'Participação do artista em podcasts/entrevistas', 
+                    'Nenhuma das opções'
+                ],
+                counts: [99, 96, 83, 80, 75, 46, 29],
+                colors: modernPalette.slice(0, 7)
+            };
+
+            const socialInfluenceData = {
+                labels: ['TikTok', 'Instagram', 'YouTube', 'X (antigo Twitter)', 'Facebook'],
+                counts: [124, 55, 34, 12, 5],
+                colors: ['#010101', '#E1306C', '#FF0000', '#6c757d', '#1877F2'],
+                logoUrls: [
+                    'https://w7.pngwing.com/pngs/829/574/png-transparent-tiktok-hd-logo-thumbnail.png',
+                    'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Instagram_icon.png/600px-Instagram_icon.png',
+                    'https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/YouTube_full-color_icon_%282017%29.svg/1024px-YouTube_full-color_icon_%282017%29.svg.png',
+                    'https://img.favpng.com/21/11/17/x-logo-modern-x-symbol-in-monochrome-design-0WMJWmF0_t.jpg',
+                    'https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Facebook_f_logo_%282019%29.svg/1200px-Facebook_f_logo_%282019%29.svg.png'
+                ]
+            };
+
+            const sponsoredDiscoveryData = {
+                labels: ['Sim, algumas vezes', 'Não, que eu me lembre', 'Sim, várias vezes', 'Raramente', 'Abstiveram-se de responder'],
+                counts: [84, 54, 50, 40, 2],
+                colors: modernPalette.slice(0, 5)
+            };
+            
+            const artistSupportData = {
+                labels: [
+                    'Adiciono em playlists pessoais',
+                    'Sigo nas redes sociais',
+                    'Compro ingressos para shows',
+                    'Assisto a lives e conteúdos',
+                    'Compro merchandising oficial',
+                    'Apenas ouço as músicas',
+                    'Participo de grupos de fãs',
+                    'Compro mídias físicas (Vinil, CD)'
+                ],
+                counts: [157, 136, 73, 36, 33, 33, 26, 17],
+                colors: modernPalette.slice(0, 8)
+            };
+
+            const algorithmOpinionData = {
+                labels: [
+                    'Ajudam a descobrir (bolha positiva)',
+                    'São neutros, sem grande impacto',
+                    'Limitam a descoberta (bolha negativa)',
+                    'Não entendo como funcionam'
+                ],
+                counts: [119, 53, 50, 22],
+                colors: ['#2e7d32', '#616161', '#c62828', '#f57c00']
+            };
+
+            const videoClipImportanceData = {
+                labels: [
+                    'Importância diferente (foco no YouTube)',
+                    'Não, vídeos curtos são mais importantes',
+                    'Sim, continua essencial',
+                    'Não tenho uma opinião formada'
+                ],
+                counts: [76, 66, 60, 28],
+                colors: modernPalette.slice(0, 4)
+            };
+            
+            const trendsPerceptionData = {
+                labels: [
+                    "Combinação: Mkt + Apoio do público",
+                    "Indiferente (se a música for boa)",
+                    "Marketing artificial (planejado)",
+                    "Sucesso autêntico (impuls. público)"
+                ],
+                counts: [83, 52, 51, 44],
+                colors: modernPalette.slice(0, 4)
+            };
+             
+            // --- Dados das Análises Cruzadas ---
+            const premiumByAgeData = {
+                labels: ['Até 17', '19-25', '26-35', '36-45', '46-55', 'Acima 55'],
+                datasets: [
+                    {
+                        label: 'Premium',
+                        data: [11, 71, 35, 12, 12, 6], // Sim
+                        backgroundColor: '#048BA8',
+                    },
+                    {
+                        label: 'Gratuito',
+                        data: [10, 26, 7, 10, 13, 17], // Não
+                        backgroundColor: '#C73E1D',
+                    }
+                ]
+            };
+
+            const tiktokByAgeData = {
+                labels: ['Até 17', '19-25', '26-35', '36-45', '46-55', 'Acima 55'],
+                percentages: [85.7, 74.2, 38.1, 13.6, 4.0, 0.0], // % que escolheu TikTok
+                colors: modernPalette.slice(0, 6)
+            };
+
+            const discoveryByAgeData = {
+                labels: ['Até 17', '19-25', '26-35', '36-45', '46-55', 'Acima 55'],
+                datasets: [
+                    { label: 'Redes Sociais', data: [18, 80, 25, 10, 8, 3], backgroundColor: '#048BA8' },
+                    { label: 'Algoritmos', data: [15, 65, 18, 4, 1, 1], backgroundColor: '#0DB39E' },
+                    { label: 'Amigos/Família', data: [10, 45, 20, 8, 4, 1], backgroundColor: '#99C24D' },
+                    { label: 'Rádio', data: [1, 5, 8, 12, 10, 7], backgroundColor: '#F18F01' }
+                ]
+            };
+
+            const marketingByGenderData = {
+                labels: ['Viral (Memes)', 'Publicidade', 'Influencers', 'Anúncios', 'Videoclipes', 'Podcasts'],
+                datasets: [
+                    { label: 'Feminino', data: [57, 55, 50, 46, 40, 26], backgroundColor: '#54478C' },
+                    { label: 'Masculino', data: [42, 41, 33, 34, 35, 20], backgroundColor: '#2C699A' }
+                ]
+            };
+            
+            const discoveryBeforeByAgeData = {
+                labels: ['Até 17', '19-25', '26-35', '36-45', '46-55', 'Acima 55'],
+                datasets: [
+                    { label: 'Rádio', data: [2, 43, 33, 20, 18, 22], backgroundColor: '#048BA8' },
+                    { label: 'Programas de TV', data: [8, 55, 28, 12, 9, 6], backgroundColor: '#0DB39E' },
+                    { label: 'Amigos/Família', data: [10, 41, 13, 5, 3, 2], backgroundColor: '#99C24D' },
+                    { label: 'Lojas de CDs', data: [1, 25, 19, 10, 8, 5], backgroundColor: '#F18F01' }
+                ]
+            };
+
+            const videoClipByAgeData = {
+                labels: ['Até 17', '19-25', '26-35', '36-45', '46-55', 'Acima 55'],
+                datasets: [
+                    { label: 'Essencial como antes', data: [6, 22, 12, 7, 7, 6], backgroundColor: '#54478C'},
+                    { label: 'Vídeos curtos são + importantes', data: [10, 40, 10, 3, 2, 1], backgroundColor: '#2C699A'},
+                    { label: 'Tem importância diferente', data: [4, 30, 18, 10, 8, 6], backgroundColor: '#048BA8'},
+                    { label: 'Sem opinião formada', data: [1, 5, 2, 2, 8, 10], backgroundColor: '#616161'}
+                ]
+            };
+            
+            const algorithmByAgeData = {
+                labels: ['Até 17', '19-25', '26-35', '36-45', '46-55', 'Acima 55'],
+                datasets: [
+                    { label: 'Ajudam a Descobrir', data: [15, 68, 25, 6, 4, 1], backgroundColor: '#2e7d32' },
+                    { label: 'Limitam a Descoberta', data: [3, 25, 12, 4, 3, 3], backgroundColor: '#c62828' },
+                    { label: 'São Neutros', data: [2, 28, 15, 5, 2, 1], backgroundColor: '#616161' }
+                ]
+            };
+
+            const hoursByPremiumData = {
+                labels: ['Menos de 1 hora', '1 a 3 horas', '3 a 5 horas', 'Mais de 5 horas'],
+                datasets: [
+                    { label: 'Premium', data: [25, 65, 28, 30], backgroundColor: '#048BA8' },
+                    { label: 'Gratuito', data: [25, 28, 8, 18], backgroundColor: '#C73E1D' }
+                ]
+            };
+
+
+            // --- Funções de Renderização ---
+
+            function renderDoughnutChart(canvasId, data, detailsContainerId) {
+                const total = data.counts.reduce((a, b) => a + b, 0);
+                const ctx = document.getElementById(canvasId).getContext('2d');
+                new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: data.labels,
+                        datasets: [{ label: 'Respostas', data: data.counts, backgroundColor: data.colors, borderColor: '#ffffff', borderWidth: 4, hoverOffset: 16 }]
+                    },
+                    options: {
+                        responsive: true, maintainAspectRatio: true, aspectRatio: 1,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: { label: (context) => ` ${context.label || ''}: ${context.raw || 0} (${((context.raw / total) * 100).toFixed(1)}%)` },
+                                bodyFont: { family: 'Roboto', size: 14 }, titleFont: { family: 'Roboto', size: 14, weight: 'bold' },
+                                padding: 10, boxPadding: 4, backgroundColor: 'rgba(0,0,0,0.8)', titleColor: '#ffffff', bodyColor: '#ffffff', borderColor: '#ffffff', borderWidth: 1
+                            },
+                            datalabels: {
+                                display: false
+                            }
+                        },
+                        cutout: '65%', animation: { animateRotate: true, animateScale: true }
+                    }
+                });
+
+                const detailsContainer = document.getElementById(detailsContainerId);
+                detailsContainer.innerHTML = '';
+                data.labels.forEach((label, index) => {
+                    const count = data.counts[index];
+                    const percentage = ((count / total) * 100).toFixed(1);
+                    const generationLabel = data.generationLabels ? `<span class="text-gray-500 ml-1 text-sm">${data.generationLabels[index]}</span>` : '';
+                    
+                    const logoUrl = data.logoUrls ? data.logoUrls[index] : null;
+                    const marker = logoUrl
+                        ? `<img src="${logoUrl}" alt="${label}" class="w-6 h-6 mr-3 object-contain">`
+                        : `<span class="h-4 w-4 rounded-full mr-3 border-2 border-gray-200" style="background-color: ${data.colors[index]};"></span>`;
+
+                    detailsContainer.innerHTML += `
+                        <div class="flex items-center justify-between p-4 bg-white rounded-xl shadow-sm border border-gray-100 transform hover:scale-[1.02] transition-transform duration-200">
+                            <div class="flex items-center">${marker}<span class="text-md font-medium text-gray-700">${label}</span>${generationLabel}</div>
+                            <div class="text-right"><p class="font-semibold text-md text-gray-900">${count} Respostas</p><p class="text-sm text-gray-500">${percentage}% do total</p></div>
+                        </div>`;
+                });
+            }
+
+            function renderBarChart(canvasId, data, detailsContainerId) {
+                const total = data.counts.reduce((a, b) => a + b, 0);
+                const ctx = document.getElementById(canvasId).getContext('2d');
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: { labels: data.labels, datasets: [{ label: 'Número de Votos', data: data.counts, backgroundColor: data.colors }] },
+                    options: {
+                        indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: { label: (context) => ` ${context.label}: ${context.raw || 0} votos (${((context.raw / total) * 100).toFixed(1)}% das respostas)`},
+                                bodyFont: { family: 'Roboto', size: 14 }, titleFont: { family: 'Roboto', size: 14, weight: 'bold' }
+                            },
+                            datalabels: {
+                                display: false
+                            }
+                        },
+                        scales: { 
+                            x: { 
+                                beginAtZero: true, 
+                                title: { display: true, text: 'Número de Votos' }
+                            } 
+                        }
+                    }
+                });
+
+                const detailsContainer = document.getElementById(detailsContainerId);
+                detailsContainer.innerHTML = '';
+                data.labels.forEach((label, index) => {
+                    const count = data.counts[index];
+                    const percentage = ((count / total) * 100).toFixed(1);
+                    
+                    const logoUrl = data.logoUrls ? data.logoUrls[index] : null;
+                    const marker = logoUrl
+                        ? `<img src="${logoUrl}" alt="${label}" class="w-6 h-6 mr-3 object-contain">`
+                        : `<span class="h-4 w-4 rounded-full mr-3 border-2 border-gray-200" style="background-color: ${data.colors[index]};"></span>`;
+
+                    detailsContainer.innerHTML += `
+                        <div class="flex items-center justify-between p-4 bg-white rounded-xl shadow-sm border border-gray-100 transform hover:scale-[1.02] transition-transform duration-200">
+                            <div class="flex items-center">
+                                ${marker}
+                                <span class="text-md font-medium text-gray-700">${label}</span>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-semibold text-md text-gray-900">${count} Votos</p>
+                                <p class="text-sm text-gray-500">${percentage}%</p>
+                            </div>
+                        </div>`;
+                });
+            }
+
+            function renderStackedBarChart(canvasId, data) {
+                const ctx = document.getElementById(canvasId).getContext('2d');
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: data,
+                    options: {
+                        plugins: {
+                            title: { display: false },
+                             tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        const label = context.dataset.label || '';
+                                        const value = context.raw;
+                                        let total = 0;
+                                        context.chart.data.datasets.forEach(dataset => {
+                                            total += dataset.data[context.dataIndex];
+                                        });
+                                        const percentage = total > 0 ? ((value / total) * 100).toFixed(1) : 0;
+                                        return `${label}: ${value} (${percentage}%)`;
+                                    }
+                                }
+                            },
+                            datalabels: {
+                                display: function(context) {
+                                    return context.dataset.data[context.dataIndex] > 0;
+                                },
+                                color: '#fff',
+                                formatter: (value) => value,
+                                font: {
+                                    weight: 'bold'
+                                },
+                                textStrokeColor: 'black',
+                                textStrokeWidth: 1
+                            }
+                        },
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: { stacked: true },
+                            y: { stacked: true, title: { display: true, text: 'Número de Respostas' } }
+                        }
+                    }
+                });
+            }
+
+            function renderGroupedBarChart(canvasId, data) {
+                 const ctx = document.getElementById(canvasId).getContext('2d');
+                 new Chart(ctx, {
+                     type: 'bar',
+                     data: data,
+                     options: {
+                         responsive: true,
+                         maintainAspectRatio: false,
+                         plugins: {
+                             legend: { position: 'top' },
+                             tooltip: {
+                                 callbacks: {
+                                     label: function(context) {
+                                         return `${context.dataset.label}: ${context.raw || 0} votos`;
+                                     }
+                                 }
+                             },
+                             datalabels: {
+                                display: true,
+                                color: '#fff',
+                                anchor: 'center',
+                                align: 'center',
+                                formatter: (value) => value > 0 ? value : '',
+                                font: {
+                                    weight: 'bold'
+                                },
+                                textStrokeColor: 'black',
+                                textStrokeWidth: 1
+                            }
+                         },
+                         scales: {
+                             y: {
+                                 beginAtZero: true,
+                                 title: { display: true, text: 'Número de Votos' }
+                             }
+                         }
+                     }
+                 });
+             }
+             
+             function render100PercentStackedBarChart(canvasId, data) {
+                const ctx = document.getElementById(canvasId).getContext('2d');
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: data,
+                    options: {
+                        indexAxis: 'y',
+                        plugins: {
+                            title: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        const originalValue = context.raw;
+                                        const label = context.dataset.label || '';
+                                        let total = 0;
+                                        context.chart.data.datasets.forEach(dataset => {
+                                            total += dataset.data[context.dataIndex];
+                                        });
+                                        const percentage = total > 0 ? ((originalValue / total) * 100).toFixed(1) : 0;
+                                        return `${label}: ${originalValue} (${percentage}%)`;
+                                    }
+                                }
+                            },
+                            datalabels: {
+                                display: function(context) {
+                                    return context.dataset.data[context.dataIndex] > 0;
+                                },
+                                color: '#fff',
+                                formatter: (value, context) => {
+                                     let total = 0;
+                                     context.chart.data.datasets.forEach(dataset => {
+                                         total += dataset.data[context.dataIndex];
+                                     });
+                                     const percentage = total > 0 ? ((value / total) * 100).toFixed(1) : 0;
+                                     return percentage > 5 ? percentage + '%' : '';
+                                },
+                                font: {
+                                    weight: 'bold'
+                                },
+                                textStrokeColor: 'black',
+                                textStrokeWidth: 1
+                            }
+                        },
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: { 
+                                stacked: true,
+                                ticks: {
+                                    callback: function(value, index, values) {
+                                        return (index / (values.length -1) * 100) + '%';
+                                    }
+                                }
+                             },
+                            y: { stacked: true }
+                        }
+                    }
+                });
+            }
+
+            function renderPercentageBarChart(canvasId, data) {
+                const ctx = document.getElementById(canvasId).getContext('2d');
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: data.labels,
+                        datasets: [{
+                            label: '% que considera o TikTok mais influente',
+                            data: data.percentages,
+                            backgroundColor: data.colors,
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                         plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return `${context.raw.toFixed(1)}%`;
+                                    }
+                                }
+                            },
+                             datalabels: {
+                                 anchor: 'end',
+                                 align: 'end',
+                                 formatter: (value) => value.toFixed(1) + '%',
+                                 color: '#333'
+                             }
+                        },
+                        scales: {
+                            x: {
+                                title: { display: true, text: 'Percentual de Respostas (%)' },
+                                ticks: {
+                                    callback: function(value) {
+                                        return value + '%'
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // --- Chamadas Iniciais ---
+            renderDoughnutChart('ageChart', ageData, 'age-data-details');
+            renderDoughnutChart('genderChart', genderData, 'gender-data-details');
+            renderBarChart('platformChart', platformData, 'platform-data-details');
+            renderDoughnutChart('premiumChart', premiumData, 'premium-data-details');
+            renderDoughnutChart('listeningHoursChart', listeningHoursData, 'listeningHours-data-details');
+            renderBarChart('discoveryBeforeChart', discoveryBeforeData, 'discoveryBefore-data-details');
+            renderBarChart('discoveryNowChart', discoveryNowData, 'discoveryNow-data-details');
+            renderDoughnutChart('activeSearchChart', activeSearchData, 'activeSearch-data-details');
+            renderBarChart('marketingInfluenceChart', marketingInfluenceData, 'marketingInfluence-data-details');
+            renderDoughnutChart('socialInfluenceChart', socialInfluenceData, 'socialInfluence-data-details');
+            renderDoughnutChart('sponsoredDiscoveryChart', sponsoredDiscoveryData, 'sponsoredDiscovery-data-details');
+            renderBarChart('artistSupportChart', artistSupportData, 'artistSupport-data-details');
+            renderBarChart('algorithmOpinionChart', algorithmOpinionData, 'algorithmOpinion-data-details');
+            renderDoughnutChart('videoClipImportanceChart', videoClipImportanceData, 'videoClipImportance-data-details');
+            renderDoughnutChart('trendsPerceptionChart', trendsPerceptionData, 'trendsPerception-data-details');
+            
+            // --- Chamadas para Análises Cruzadas ---
+            renderStackedBarChart('premiumByAgeChart', premiumByAgeData);
+            renderPercentageBarChart('tiktokByAgeChart', tiktokByAgeData);
+            renderGroupedBarChart('discoveryByAgeChart', discoveryByAgeData);
+            renderGroupedBarChart('marketingByGenderChart', marketingByGenderData);
+            renderGroupedBarChart('discoveryBeforeByAgeChart', discoveryBeforeByAgeData);
+            renderGroupedBarChart('videoClipByAgeChart', videoClipByAgeData);
+            renderGroupedBarChart('algorithmByAgeChart', algorithmByAgeData);
+            renderGroupedBarChart('hoursByPremiumChart', hoursByPremiumData);
+        });
+    </script>
+
+</body>
+</html>
+
